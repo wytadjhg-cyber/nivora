@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivora - Elite AI Life Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Clean, High-Performance Font Stack */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+      
+      :root {
+        --bg-deep: #050505;
+        --card-bg: rgba(15, 23, 42, 0.95); /* Higher opacity, no blur needed */
+        --border-color: rgba(255, 255, 255, 0.08);
+        --primary: hsl(175, 80%, 45%);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        
+        /* Unified Font Family - Faster Load, Cleaner Look */
+        --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--bg-deep);
+        color: var(--text-main);
+        overflow: hidden;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        /* Static background is faster to render than a giant fixed gradient */
+        background-image: radial-gradient(circle at 50% 0%, #111827, #050505 80%);
+        letter-spacing: -0.01em;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        font-weight: 700; /* Bold instead of fancy */
+        letter-spacing: -0.03em;
+      }
+
+      /* Performance Optimization: Removed backdrop-filter */
+      .lux-card {
+        background: var(--card-bg);
+        /* backdrop-filter: blur(20px); <--- REMOVED FOR SPEED */
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease; /* Faster transition */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+
+      .lux-card:hover {
+        border-color: rgba(34, 211, 238, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .text-gradient {
+        color: #fff; /* Simplified for performance and readability */
+      }
+
+      .page-enter {
+        animation: pageFadeIn 0.3s ease-out both; /* Faster animation */
+      }
+
+      @keyframes pageFadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+      /* Global override to remove italics */
+      .italic {
+        font-style: normal !important;
+      }
+      
+      .uppercase {
+        letter-spacing: 0.05em !important; /* Tighter tracking for cleaner look */
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.89.0"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
